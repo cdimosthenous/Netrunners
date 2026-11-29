@@ -261,3 +261,9 @@ footer {
     padding: 16px;
     font-size: 0.9rem;
 }
+
+#scanQRCode{
+    position: fixed;
+    top: 125px;
+    right: 16px;
+}
