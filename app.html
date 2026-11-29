@@ -9,54 +9,64 @@
 </head>
 <body>
 
-    <header class="page-header">
-        <img class="logo" src="images/logo.png" alt="Netrunners logo">
-        <div>
-            <h1>Play</h1>
-            <p>Treasure Hunt</p>
-        </div>
-    </header>
+<header class="page-header">
+    <img class="logo" src="images/logo.png" alt="Netrunners logo">
+    <div>
+        <h1>Play</h1>
+        <p>Treasure Hunt</p>
+    </div>
+    <button id="scanQRCode" type="button">
+        <img src= 'vector-illustration-digital-qr-code-scan-icon.png' alt="" width="20" height="20">
+    </button>
+</header>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="app.html">Play</a>
-        <a href="test.html">Testing</a>
-        <a href="notes.html">Notes</a>
-    </nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="app.html">Play</a>
+    <a href="test.html">Testing</a>
+    <a href="notes.html">Notes</a>
+</nav>
 
-    <main>
-        <section>
-            <h2>Player</h2>
-            <p id="welcome"></p>
-            <form id="nameForm" onsubmit="saveName(); return false;">
-                <input type="text" id="playerName" placeholder="Your name" maxlength="30">
-                <button type="submit" class="button">Save</button>
-            </form>
-            <button type="button" id="changeName" class="button" onclick="changeName()">Change name</button>
-        </section>
+<main>
+    <video id="preview" style= "display: none"></video>
+    <div style="margin: 2px; padding: 2px; background-color: black; color: white;
+             text-align: center;" id="content"></div>
 
-        <section id="huntsSection">
-            <h2>Choose a Treasure Hunt</h2>
-            <ul id="challengesList"></ul>
-        </section>
+    <section>
+        <h2>Player</h2>
+        <p id="welcome"></p>
+        <form id="nameForm" onsubmit="saveName(); return false;">
+            <input type="text" id="playerName" placeholder="Your name" maxlength="30">
+            <button type="submit" class="button">Save</button>
+        </form>
+        <button type="button" id="changeName" class="button" onclick="changeName()">Change name</button>
+    </section>
 
-        <section id="gameSection" style="display: none;">
-            <h2>Treasure Hunt</h2>
-            <p id="score"></p>
-            <p id="questionText"></p>
-            <div id="answerArea"></div>
-            <button type="button" id="submitButton" class="button" onclick="submitAnswer(getSessionId())">Submit</button>
-            <p id="message"></p>
-        </section>
+    <section id="huntsSection">
+        <h2>Choose a Treasure Hunt</h2>
+        <ul id="challengesList"></ul>
+    </section>
 
-        <section id="leaderboardSection" style="display: none;">
-            <h2>Leaderboard</h2>
-            <ol id="leaderboardList"></ol>
-        </section>
-    </main>
+    <section id="gameSection" style="display: none;">
+        <h2>Treasure Hunt</h2>
+        <p id="score"></p>
+        <p id="questionText"></p>
+        <div id="answerArea"></div>
+        <button type="button" id="submitButton" class="button" onclick="submitAnswer(getSessionId())">Submit</button>
+        <p id="message"></p>
+    </section>
 
-    <script src="js/cookies.js"></script>
-    <script src="js/player.js"></script>
-    <script src="js/api.js"></script>
+    <section id="leaderboardSection" style="display: none;">
+        <h2>Leaderboard</h2>
+        <ol id="leaderboardList"></ol>
+    </section>
+</main>
+
+<script src="js/cookies.js"></script>
+<script src="js/player.js"></script>
+<script src="js/api.js"></script>
+<script src="js/instascan.min.js"></script>
+<script src="cameraButton.js"></script>
+
 </body>
 </html>
