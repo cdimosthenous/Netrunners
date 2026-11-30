@@ -162,31 +162,6 @@ nav a {
     color 0.2s ease;
 }
 
-nav a:hover {
-    background-color: var(--surface-light);
-    color: var(--text-primary);
-}
-
-nav a.active {
-    background-color: var(--surface-light);
-    color: var(--accent);
-}
-
-main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px;
-}
-
-section {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    margin: 20px 0;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-}
-
 section h2 {
     margin-top: 0;
     color: var(--text-primary);
