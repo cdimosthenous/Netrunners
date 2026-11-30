@@ -40,7 +40,7 @@ function updateScannerUI(){
     }
 }
 
-function scanButton(){
+async function scanButton(){
     initScanner();
     const contentBox=document.getElementById("content");
 
