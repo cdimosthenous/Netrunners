@@ -21,7 +21,7 @@
 </header>
 
 <nav>
-    <a href="index.html">Home</a>
+    <a href="index.html" class="active">Play</a>
     <a href="app.html">Play</a>
     <a href="test.html">Testing</a>
     <a href="notes.html">Notes</a>
@@ -32,14 +32,29 @@
     <div style="margin: 2px; padding: 2px; background-color: black; color: white;
              text-align: center;" id="content"></div>
 
-    <section>
-        <h2>Player</h2>
-        <p id="welcome"></p>
+    <section id="playerSection">
+
+        <div class="player-header">
+            <div class="player-avatar">👤</div>
+
+            <div>
+                <h2>Player</h2>
+                <p id="welcome"></p>
+            </div>
+        </div>
+
         <form id="nameForm" onsubmit="saveName(); return false;">
-            <input type="text" id="playerName" placeholder="Your name" maxlength="30">
+            <input type="text" id="playerName"
+                   placeholder="Your name" maxlength="30">
+
             <button type="submit" class="button">Save</button>
         </form>
-        <button type="button" id="changeName" class="button" onclick="changeName()">Change name</button>
+
+        <button type="button" id="changeName"
+                class="button" onclick="changeName()">
+            Change name
+        </button>
+
     </section>
 
     <section id="huntsSection">
