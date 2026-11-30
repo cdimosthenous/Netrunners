@@ -51,11 +51,18 @@ function scanButton(){
         return;
     }
 
+    if(availableCameras.length === 0){
+        availableCameras = await Instascan.Camera.getCameras();
+    }
     if(availableCameras.length > 0){
         scanner.start(availableCameras[0]);
         isScanning = true;
         updateScannerUI();
         return;
+    }
+    else{
+        console.error("No cameras found.");
+        alert("No cameras found.");
     }
 
     Instascan.Camera.getCameras().then(function (cameras) {
