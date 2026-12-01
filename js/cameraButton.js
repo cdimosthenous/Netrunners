@@ -57,7 +57,7 @@ async function scanButton(){
         availableCameras = await Instascan.Camera.getCameras();
     }
     if(availableCameras.length > 0){
-        await switchCamera(0);
+        await switchCameras(0);
     }
     else{
         console.error("No cameras found.");
@@ -86,10 +86,10 @@ async function switchCameras(newIndex){
 }
 
 async function nextCamera(){
-    await switchCamera(cameraIndex+1);
+    await switchCameras(cameraIndex+1);
 }
 
 async function previousCamera(){
-    await switchCamera(cameraIndex-1);
+    await switchCameras(cameraIndex-1);
 }
 
