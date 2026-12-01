@@ -63,7 +63,6 @@ async function scanButton(){
     else{
         console.error("No cameras found.");
         alert("No cameras found.");
-    }
     }catch (e) {
         console.error("No cameras found.");
         alert("No cameras found.");
