@@ -111,6 +111,8 @@ function startChallenge(currentHuntUuid) {
 
                 document.getElementById("huntsSection").style.display = "none";
                 document.getElementById("gameSection").style.display = "block";
+                document.getElementById("nameForm").style.display = "none";
+                document.getElementById("changeName").style.display = "none";
 
                 startLocationUpdates(sessionID);
                 getQuestion(sessionID);
@@ -137,6 +139,8 @@ function getQuestion(sessionID) {
 
             if (data.completed) {
                 stopLocationUpdates();
+                document.getElementById("nameForm").style.display = "block";
+                document.getElementById("changeName").style.display = "inline-block";
                 showMessage("Treasure Hunt completed!");
                 document.getElementById("questionText").textContent = "";
                 document.getElementById("answerArea").innerHTML = "";
