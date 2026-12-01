@@ -201,6 +201,11 @@ function challengeQuestions(sessionID) {
 }
 
 function questionSkip(sessionID) {
+    let confirmSkip = confirm("Are you sure you want to skip this question?");
+    if(!confirmSkip)
+    {
+        return;
+    }
     fetch(`${API_BASE}/skip?session=${sessionID}`)
         .then(response => response.json())
         .then(data => {
