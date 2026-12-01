@@ -329,7 +329,7 @@ section p {
 }
 
 #questionText a{
-    color: #28a745;
+    color: green;
 }
 
 #questionText::before {
