@@ -63,10 +63,10 @@ async function scanButton(){
     else{
         console.error("No cameras found.");
         alert("No cameras found.");
+    }
     }catch (e) {
         console.error("No cameras found.");
         alert("No cameras found.");
-    }
 }
 
     Instascan.Camera.getCameras().then(function (cameras) {
