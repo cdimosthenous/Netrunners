@@ -328,6 +328,10 @@ section p {
     overflow-wrap: anywhere;
 }
 
+#questionText a{
+    color: #28a745;
+}
+
 #questionText::before {
     content: "QUESTION";
     display: block;
