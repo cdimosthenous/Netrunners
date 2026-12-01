@@ -15,9 +15,6 @@
         <h1>Play</h1>
         <p>Treasure Hunt</p>
     </div>
-    <button id="scanQRCode" type="button">
-        <img src= 'vector-illustration-digital-qr-code-scan-icon.png' alt="" width="20" height="20">
-    </button>
 </header>
 
 <nav>
@@ -64,6 +61,10 @@
 
     <section id="gameSection" style="display: none;">
         <h2>Treasure Hunt</h2>
+        <button id="scanQRCode" type="button" onclick="scanButton()">
+            <img src= 'images/vector-illustration-digital-qr-code-scan-icon.png' alt="" width="20" height="20">
+        </button>
+        <video id="preview" autoplay playsinline style="display: none; width: 100%; max-width: 400px;"></video>
         <p id="score"></p>
         <p id="questionText"></p>
         <div id="answerArea"></div>
