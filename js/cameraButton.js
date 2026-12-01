@@ -80,9 +80,9 @@ async function switchCameras(newIndex){
         await scanner.stop();
     }
 
-    await scanner.start(chosenCamera);
     isScanning=true;
     updateScannerUI();
+    await scanner.start(chosenCamera);
 }
 
 async function nextCamera(){
