@@ -40,7 +40,7 @@ function updateScannerUI(){
     }
 }
 
-function scanButton(){
+async function scanButton(){
     initScanner();
     const contentBox=document.getElementById("content");
 
@@ -50,7 +50,7 @@ function scanButton(){
         updateScannerUI();
         return;
     }
-
+    
     if(availableCameras.length === 0){
         availableCameras = Instascan.Camera.getCameras();
     }
