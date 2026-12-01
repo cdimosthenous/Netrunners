@@ -216,7 +216,7 @@ function questionSkip(sessionID) {
             console.log(data);
 
             if (data.status === "OK") {
-                showMessage(data.message);
+                showMessage("Skipped. " + data.message);
                 getQuestion(sessionID);
             } else {
                 showMessage("Could not skip: " + data.errorMessages);
