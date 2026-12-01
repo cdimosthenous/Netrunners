@@ -317,7 +317,7 @@ section p {
 
 #questionText {
     background-color: var(--surface-light);
-    color: var(--text-primary);
+    color: #28a745;
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
     border-radius: 12px;
