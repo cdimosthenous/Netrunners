@@ -50,20 +50,24 @@ async function scanButton(){
         updateScannerUI();
         return;
     }
-    
+
+    try{
     if(availableCameras.length === 0){
-        availableCameras = Instascan.Camera.getCameras();
+        availableCameras = await Instascan.Camera.getCameras();
     }
     if(availableCameras.length > 0){
-        scanner.start(availableCameras[0]);
+        await scanner.start(availableCameras[0]);
         isScanning = true;
         updateScannerUI();
-        return;
     }
     else{
         console.error("No cameras found.");
         alert("No cameras found.");
+    }catch (e) {
+        console.error("No cameras found.");
+        alert("No cameras found.");
     }
+}
 
     Instascan.Camera.getCameras().then(function (cameras) {
         if (cameras.length > 0) {
