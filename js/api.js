@@ -21,11 +21,11 @@ function startLocationUpdates(sessionID)
     // Update location immediately.
     updateLocation(sessionID);
 
-    // Update location every 10 seconds
+    // Update location every 30 seconds
     locationInterval = setInterval(function ()
     {
         updateLocation(sessionID);
-    }, 10000);
+    }, 30000);
 }
 
 // Stops updating the player's location.
