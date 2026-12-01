@@ -70,7 +70,7 @@ async function scanButton(){
 
     Instascan.Camera.getCameras().then(function (cameras) {
         if (cameras.length > 0) {
-            scanner.start(cameras[0]);
+            await scanner.start(cameras[0]);
         } else {
             console.error('No cameras found.');
             alert("No cameras found.");
