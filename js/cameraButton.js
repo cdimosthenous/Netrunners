@@ -85,6 +85,10 @@ async function switchCameras(newIndex){
     updateScannerUI();
 }
 
+async function nextCamera(){
+    await switchCamera(cameraIndex+1);
+}
+
 async function previousCamera(){
     await switchCamera(cameraIndex-1);
 }
