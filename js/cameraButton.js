@@ -1,7 +1,6 @@
 let scanner=null;
 let availableCameras = [];
 let isScanning = false;
-let cameraIndex = 0;
 
 function initScanner(){
     if(scanner){
@@ -57,7 +56,9 @@ async function scanButton(){
         availableCameras = await Instascan.Camera.getCameras();
     }
     if(availableCameras.length > 0){
-        await switchCameras(0);
+        await scanner.start(availableCameras[0]);
+        isScanning = true;
+        updateScannerUI();
     }
     else{
         console.error("No cameras found.");
@@ -69,27 +70,4 @@ async function scanButton(){
     }
 }
 
-async function switchCameras(newIndex){
-    if(availableCameras.length ===0)
-        return;
-
-    cameraIndex = (newIndex + availableCameras.length) % availableCameras.length;
-    const chosenCamera = availableCameras[cameraIndex];
-
-    if(isScanning){
-        await scanner.stop();
-    }
-
-    isScanning=true;
-    updateScannerUI();
-    await scanner.start(chosenCamera);
-}
-
-async function nextCamera(){
-    await switchCameras(cameraIndex+1);
-}
-
-async function previousCamera(){
-    await switchCameras(cameraIndex-1);
-}
 
