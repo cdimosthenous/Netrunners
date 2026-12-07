@@ -495,6 +495,22 @@ section p {
     transition: transform 0.2s ease;
 }
 
+.leader-name {
+    display: block;
+}
+
+.leader-points {
+    display: block;
+    color: #f4bd51;
+    font-weight: bold;
+}
+
+.leader-time {
+    display: block;
+    color: #a6b7c9;
+    font-size: 0.8;
+}
+
 #leaderboardList li:hover {
     transform: translateX(4px);
 }
@@ -585,7 +601,6 @@ footer a:hover {
 }
 
 #content {
-    margin-bottom: 16px;
     overflow-wrap: anywhere;
 }
 #about p {

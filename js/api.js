@@ -342,9 +342,27 @@ function getLeaderboard(sessionID) {
             if (data.status === "OK" && leaderboardList) {
                 leaderboardList.innerHTML = "";
                 for (let i = 0; i < data.leaderboard.length; i++) {
-                    let listItem = document.createElement("li");
-                    listItem.textContent = data.leaderboard[i].player + " : " + data.leaderboard[i].score;
-                    leaderboardList.appendChild(listItem);
+                    // Stops a player name from being read as HTML code
+                    let name = data.leaderboard[i].player.replaceAll("<", "&lt;");
+                    let score = data.leaderboard[i].score;
+
+                    // completionTime is 0 when the player has not finished
+                    let time = "Not finished";
+                    if (data.leaderboard[i].completionTime > 0) {
+                        let finished = new Date(data.leaderboard[i].completionTime);
+                        time = "Finished: " + finished.toLocaleString();
+                    }
+
+                    leaderboardList.innerHTML +=
+                        `
+                        <li>
+                            <div>
+                                <span class="leader-name">${name}</span>
+                                <span class="leader-points">${score} points</span>
+                                <span class="leader-time">${time}</span>
+                            </div>
+                        </li>
+                        `;
                 }
                 document.getElementById("leaderboardSection").style.display = "block";
             }
