@@ -129,6 +129,17 @@ function startChallenge(currentHuntUuid) {
         .catch(error => console.log("Error starting challenge: " + error));
 }
 
+// If the cookie has a session, the player is still in a hunt, so go back to it.
+if (getSessionId() !== "") {
+    document.getElementById("huntsSection").style.display = "none";
+    document.getElementById("gameSection").style.display = "block";
+    document.getElementById("nameForm").style.display = "none";
+    document.getElementById("changeName").style.display = "none";
+
+    startLocationUpdates(getSessionId());
+    getQuestion(getSessionId());
+}
+
 // Fetches the current question, builds the answer inputs and the skip button.
 function getQuestion(sessionID) {
     fetch(`${API_BASE}/question?session=${sessionID}`)
@@ -137,13 +148,16 @@ function getQuestion(sessionID) {
             console.log(data);
 
             if (data.status !== "OK") {
-                console.log("Error getting question: " + data.errorMessages);
+                // The session cannot be used any more, so forget it
+                clearSessionId();
+                showMessage(data.errorMessages + " Please refresh the page.");
                 return;
             }
 
             getScore(sessionID);
 
             if (data.completed) {
+                clearSessionId();
                 stopLocationUpdates();
                 document.getElementById("nameForm").style.display = "block";
                 document.getElementById("changeName").style.display = "inline-block";
