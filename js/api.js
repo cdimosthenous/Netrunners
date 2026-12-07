@@ -71,17 +71,23 @@ function getChallenges() {
                 let huntName = document.createElement("span");
                 huntName.textContent = currentHunt.name;
 
-                let link = document.createElement("a");
-                link.href = "#";
-                link.className = "button";
-                link.textContent = "Play now";
-                link.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    startChallenge(currentHunt.uuid);
-                });
+                let button = document.createElement("button");
+                button.type = "button";
+                button.className = "button";
+
+                // Hunts that have not started yet are shown but cannot be played
+                if (currentHunt.startsOn > Date.now()) {
+                    button.textContent = "Starting soon";
+                    button.disabled = true;
+                } else {
+                    button.textContent = "Play now";
+                    button.addEventListener("click", function () {
+                        startChallenge(currentHunt.uuid);
+                    });
+                }
 
                 listItem.appendChild(huntName);
-                listItem.appendChild(link);
+                listItem.appendChild(button);
                 challengesList.appendChild(listItem);
             }
         })

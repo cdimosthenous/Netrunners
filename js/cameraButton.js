@@ -22,7 +22,7 @@ scanner = new Instascan.Scanner(opts);
 
 scanner.addListener('scan', function (content) {
     console.log(content);
-    document.getElementById("content").innerHTML = content;
+    document.getElementById("content").textContent = content;
 });
 
 function updateScannerUI(){
@@ -35,7 +35,7 @@ function updateScannerUI(){
     }
 
     else{
-        button.textContent="Start Scanner";
+        button.textContent="Scan QR Code";
         video.style.display="none";
     }
 }

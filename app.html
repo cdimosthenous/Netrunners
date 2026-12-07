@@ -61,11 +61,8 @@
 
     <section id="gameSection" style="display: none;">
         <h2>Treasure Hunt</h2>
-        <button id="scanQRCode" type="button" onclick="scanButton()">
-            <img src= 'images/vector-illustration-digital-qr-code-scan-icon.png' alt="" width="20" height="20">
-        </button>
-        <video id="preview" autoplay playsinline style="display: none; width: 100%; max-width: 400px;"></video>
-        <p id="score"></p>
+        <button id="scanQRCode" type="button" class="button" onclick="scanButton()">Scan QR Code</button>
+        <video id="preview" autoplay playsinline style="display: none;"></video>        <p id="score"></p>
         <p id="questionText"></p>
         <div id="answerArea"></div>
         <button type="button" id="submitButton" class="button" onclick="submitAnswer(getSessionId())">Submit</button>

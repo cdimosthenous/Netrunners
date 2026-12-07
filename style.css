@@ -284,6 +284,14 @@ section p {
     font-size: 0.9rem;
 }
 
+#challengesList .button:disabled {
+    background-color: var(--surface);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
 #challengesList li::before {
     content: "📍";
     display: flex;
@@ -565,10 +573,20 @@ footer a:hover {
     text-decoration: underline;
 }
 
-#scanQRCode{
-    position: fixed;
-    top: 125px;
-    right: 16px;
+#scanQRCode {
+    display: block;
+    margin-bottom: 16px;
+}
+
+#preview {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+}
+
+#content {
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
 }
 #about p {
     margin-bottom: 0;
