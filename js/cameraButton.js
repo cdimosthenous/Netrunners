@@ -74,7 +74,7 @@ async function scanButton(){
 }
 
 function switchCamera(){
-    if(cameraIndex < availableCameras,length-1){
+    if(cameraIndex < availableCameras.length-1){
         cameraIndex++;
     }
     else{
