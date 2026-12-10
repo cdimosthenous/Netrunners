@@ -1,4 +1,4 @@
-/* These are the global color variables used throughout the website */
+/* Colours used across the website */
 
 :root {
     --background: #0b1725;
@@ -11,7 +11,7 @@
     --border: #2a4056;
 }
 
-/* Padding */
+/* Include padding in element sizes */
 
 * {
     box-sizing: border-box;
@@ -38,6 +38,7 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
+/* Round logo */
 .logo {
     width: 120px;
     height: 120px;
@@ -47,6 +48,7 @@ header {
     box-shadow: 0 0 30px rgba(244, 189, 81, 0.15);
 }
 
+/* Small header on other pages */
 .page-header {
     display: flex;
     flex-direction: row-reverse; /* logo (first in HTML) goes to the right */
@@ -77,6 +79,7 @@ header {
     gap: 16px;
 }
 
+/* Header text */
 header h1 {
     margin: 0 0 8px;
     font-size: clamp(2rem, 5vw, 3rem);
@@ -90,7 +93,7 @@ header p {
     color: var(--text-secondary);
 }
 
-/* Button styling with smooth transitions */
+/* Button style with smooth effects */
 
 .button {
     display: inline-block;
@@ -112,7 +115,7 @@ button.button {
     font-family: inherit;
 }
 
-/* When hovering over or pressing buttons */
+/* Button hover and click effects */
 
 .button:hover {
     background-color: var(--accent-hover);
@@ -124,6 +127,7 @@ button.button {
     transform: translateY(0);
 }
 
+/* Text input box */
 input[type="text"] {
     background-color: var(--background);
     color: var(--text-primary);
@@ -152,7 +156,7 @@ input[type="text"]:focus {
     max-width: 350px;
 }
 
-/* Navigation bar with flexible layout for different screen sizes */
+/* Navigation bar that fits any screen */
 
 nav {
     display: flex;
@@ -180,14 +184,14 @@ nav a:hover {
     color: var(--text-primary);
 }
 
-/* Highlight the currently selected navigation link */
+/* Highlight the current page link */
 
 nav a.active {
     background-color: var(--surface-light);
     color: var(--accent);
 }
 
-/* Main content layout and section containers */
+/* Main layout and section boxes */
 
 main {
     max-width: 1000px;
@@ -215,7 +219,7 @@ section p {
     color: var(--text-secondary);
 }
 
-/* Displays team members in a three-column grid */
+/* Team members in three columns */
 
 .team {
     display: grid;
@@ -249,7 +253,7 @@ section p {
     color: var(--text-secondary);
 }
 
-/* Circle avatars for team members */
+/* Round avatars for team members */
 
 .member-avatar {
     width: 60px;
@@ -265,6 +269,7 @@ section p {
     margin: 0 auto;
 }
 
+/* List of treasure hunts */
 #challengesList {
     list-style: none;
     padding: 0;
@@ -306,7 +311,7 @@ section p {
     font-size: 0.9rem;
 }
 
-/* Distinguish unavailable challenge buttons */
+/* Greyed out button for unavailable hunts */
 
 #challengesList .button:disabled {
     background-color: var(--surface);
@@ -316,7 +321,7 @@ section p {
     box-shadow: none;
 }
 
-/* I added a location icon before each challenge */
+/* Location icon before each hunt */
 
 #challengesList li::before {
     content: "📍";
@@ -331,7 +336,7 @@ section p {
     flex-shrink: 0;
 }
 
-/* And a trophy icon */
+/* Score box with trophy icon */
 
 #score {
     display: inline-flex;
@@ -380,7 +385,7 @@ section p {
     margin-bottom: 12px;
 }
 
-/* Hide the question container when no question is displayed */
+/* Hide question box when empty */
 
 #questionText:empty {
     display: none;
@@ -392,6 +397,7 @@ section p {
     border-radius: 8px;
 }
 
+/* Answer input area */
 #answerArea {
     margin: 20px 0;
 }
@@ -457,6 +463,7 @@ section p {
     flex-shrink: 0;
 }
 
+/* Skip button */
 .skip-button {
     display: block;
     margin-top: 20px;
@@ -478,6 +485,7 @@ section p {
     border-color: var(--accent);
 }
 
+/* Submit button */
 #submitButton {
     width: 100%;
     padding: 14px 28px;
@@ -485,7 +493,7 @@ section p {
     font-weight: 600;
 }
 
-/* Feedback message displayed to the player */
+/* Message shown to the player */
 
 #message {
     background-color: var(--surface-light);
@@ -531,7 +539,7 @@ section p {
     transition: transform 0.2s ease;
 }
 
-/* Here we display each players name points and time separately */
+/* Name, points and time on separate lines */
 
 .leader-name {
     display: block;
@@ -553,7 +561,7 @@ section p {
     transform: translateX(4px);
 }
 
-/* Automatically display the ranking number of each player */
+/* Rank number for each player */
 
 #leaderboardList li::before {
     content: counter(ranking);
@@ -570,7 +578,7 @@ section p {
     flex-shrink: 0;
 }
 
-/* I added gold silver and bronze styling for the top three players */
+/* Gold, silver and bronze for top three */
 
 #leaderboardList li:nth-child(1) {
     border-color: #f4bd51;
@@ -597,6 +605,7 @@ section p {
     color: #cd9367;
 }
 
+/* Social media icons */
 #linksLogos {
     margin-top: 8px;
 }
@@ -613,7 +622,7 @@ section p {
     transform: scale(1.15);
 }
 
-/* Footer layout and link styling */
+/* Footer layout and links */
 
 footer {
     background-color: var(--surface);
@@ -633,13 +642,14 @@ footer a:hover {
     text-decoration: underline;
 }
 
-/* QR code scanner button */
+/* QR scanner button */
 
 #scanQRCode {
     display: block;
     margin-bottom: 16px;
 }
 
+/* Camera preview and scanned text */
 #preview {
     width: 100%;
     max-width: 400px;
@@ -650,6 +660,7 @@ footer a:hover {
     overflow-wrap: anywhere;
 }
 
+/* About and features sections */
 #about p {
     margin-bottom: 0;
 }
@@ -668,7 +679,7 @@ footer a:hover {
     color: var(--accent);
 }
 
-/* Adjusted the main layout and team grid for mobile devices */
+/* Layout changes for mobile */
 
 @media (max-width: 600px) {
 
@@ -708,7 +719,7 @@ footer a:hover {
     }
 }
 
-/* Player profile header and avatar */
+/* Player header and avatar */
 
 .player-header {
     display: flex;
@@ -754,7 +765,7 @@ footer a:hover {
     color: var(--accent);
 }
 
-/* Make the player form and challenge cards fit smaller screens */
+/* Player form and hunt list on mobile */
 @media (max-width: 600px) {
 
     #playerName {
@@ -784,7 +795,7 @@ footer a:hover {
     }
 }
 
-/* Adjust questin elements and buttons for mobile */
+/* Question and buttons on mobile */
 
 @media (max-width: 600px) {
 
@@ -814,7 +825,7 @@ footer a:hover {
     }
 }
 
-/* Leaderboard heading with the trophy icon */
+/* Leaderboard heading with trophy */
 
 #leaderboardSection h2 {
     display: flex;
@@ -829,7 +840,7 @@ footer a:hover {
     font-size: 1.8rem;
 }
 
-/* Reduce leaderboard spacing and sizes on mobile devices */
+/* Smaller leaderboard on mobile */
 
 @media (max-width: 600px) {
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- Page settings and style file -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
 </head>
 <body>
 
+<!-- Page title and logo -->
 <header class="page-header">
     <img class="logo" src="images/logo.png" alt="Netrunners logo">
     <div>
@@ -17,6 +19,7 @@
     </div>
 </header>
 
+<!-- Navigation menu -->
 <nav>
     <a href="index.html">Home</a>
     <a href="app.html" class="active">Play</a>
@@ -25,10 +28,12 @@
 </nav>
 
 <main>
+    <!-- Camera view and scanned QR text -->
     <video id="preview" style= "display: none"></video>
     <div style="margin: 2px; padding: 2px; background-color: black; color: white;
              text-align: center;" id="content"></div>
 
+    <!-- Player name section -->
     <section id="playerSection">
 
         <div class="player-header">
@@ -54,17 +59,20 @@
 
     </section>
 
+    <!-- List of treasure hunts -->
     <section id="huntsSection">
         <h2>Choose a Treasure Hunt</h2>
         <ul id="challengesList"></ul>
     </section>
 
+    <!-- Game section: timer, question and answers -->
     <section id="gameSection" style="display: none;">
         <h2>Treasure Hunt</h2>
         <video id="preview"></video>
         <button id="scanQRCode" type="button" class="button" onclick="scanButton()">Scan QR Code</button>
         <button id="switchCamera" type="button" class="button" onclick="switchCamera()">Switch Camera</button>
         <br>
+        <p id="timer"></p>
         <p id="score"></p>
         <p id="questionText"></p>
         <div id="answerArea"></div>
@@ -72,12 +80,14 @@
         <p id="message"></p>
     </section>
 
+<!-- Leaderboard, shown after the hunt -->
     <section id="leaderboardSection" style="display: none;">
         <h2>Leaderboard</h2>
         <ol id="leaderboardList"></ol>
     </section>
 </main>
 
+<!-- JavaScript files -->
 <script src="js/cookies.js"></script>
 <script src="js/player.js"></script>
 <script src="js/api.js"></script>

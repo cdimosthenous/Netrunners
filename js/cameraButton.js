@@ -1,15 +1,17 @@
+// Scanner, camera list and scanner state
 let scanner=null;
 let availableCameras = [];
 let isScanning = false;
 let cameraIndex=0;
 
+// Does nothing if scanner already exists
 function initScanner(){
     if(scanner){
         return;
     }
 }
 
-// Configures the QR code scanner settings
+// Scanner settings
 
 const opts = {
     continuous: true,
@@ -21,15 +23,17 @@ const opts = {
     scanPeriod: 1
 }
 
+// Create the scanner
 scanner = new Instascan.Scanner(opts);
 
-// Displays the content of a successfully scanned QR code
+// Show the scanned QR code text
 
 scanner.addListener('scan', function (content) {
     console.log(content);
     document.getElementById("content").textContent = content;
 });
 
+// Updates button text and video display
 function updateScannerUI(){
     const button= document.getElementById("scanQRCode")
     const video= document.getElementById("preview")
@@ -45,7 +49,7 @@ function updateScannerUI(){
     }
 }
 
-// Start or stop the QR code scanner when the button is pressed
+// Start or stop scanner on button press
 
 async function scanButton(){
     initScanner();
@@ -59,12 +63,12 @@ async function scanButton(){
     }
 
     try{
-        // Retrieve the available cameras if they have not already been loaded.
+        // Load the cameras only once
         if(availableCameras.length === 0){
             availableCameras = await Instascan.Camera.getCameras();
         }
 
-        // Start scanning using the first available camera
+        // Start with the first camera
 
         if(availableCameras.length > 0){
             cameraIndex=0;
@@ -74,7 +78,7 @@ async function scanButton(){
             updateScannerUI();
         }
 
-        // Catch missing camera errors
+        // Show error if no camera
 
         else{
             console.error("No cameras found.");
@@ -86,7 +90,7 @@ async function scanButton(){
     }
 }
 
-// Here we cycle through the available cameras and returns to the first when necesary
+// Go to the next camera, then repeat
 
 function switchCamera(){
     if(cameraIndex < availableCameras.length-1){

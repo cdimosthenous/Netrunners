@@ -1,37 +1,37 @@
-// Remembers the player's name using cookies and shows a welcome message.
+// Saves player name in cookies, shows welcome
 
 function showPlayer() {
 
     let name = getCookie("playerName");
 
-    // Get the welcome message and name elements
+    // Get the welcome and form elements
 
     let welcome = document.getElementById("welcome");
     let form = document.getElementById("nameForm");
 
-    // Checks whether or not the player already has a saved name
+    // Check if a name is already saved
 
     if (name !== "") {
-        // Display a personalised welcome message which includes the name the player inputted
+        // Welcome the player by name
         welcome.textContent = "Welcome back, " + name + "!";
         form.style.display = "none";
 
         document.getElementById("changeName").style.display = "inline-block";
     } else {
 
-        // This asks the player to enter their name if no saved name exists
+        // Ask for a name if none saved
         welcome.textContent = "Enter your name to get started.";
         form.style.display = "block";
         document.getElementById("changeName").style.display = "none";
     }
 }
 
-// Saves the players entered name.
+// Saves the entered name
 
 function saveName() {
     let name = document.getElementById("playerName").value.trim();
 
-    // Here we prevent the player from submitting an empty name
+    // Do not allow an empty name
     if (name === "") {
         document.getElementById("welcome").textContent = "Please type a name first.";
         return;
@@ -42,16 +42,17 @@ function saveName() {
     showPlayer();
 }
 
-// Allows the player to change their previously saved name.
+// Lets the player change their name
 
 function changeName() {
 
     deleteCookie("playerName");
     document.getElementById("playerName").value = "";
 
-    // Update the interface to allow the player to enter a new name
+    // Show the name form again
 
     showPlayer();
 }
 
+// Run when the page loads
 showPlayer();

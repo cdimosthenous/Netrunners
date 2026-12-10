@@ -1,15 +1,79 @@
+// API address and app name
 const API_BASE = "https://codecyprus.org/th/api";
 const APP_NAME = "Netrunners-TreasureHuntApp";
 
+// Type of the current question
 let questionType = "";
 
-// Stores the timer used for automatic location updates
+// Timer for automatic location updates
 
 let locationInterval = null;
 
+// Time when the hunt started
 let startTime = null;
 
+// Final time shown to the player
 let formattedTime = "";
+
+// Stores the timer used for the countdown
+let timerInterval = null;
+
+// Turns seconds into minutes:seconds
+function formatTime(totalSeconds)
+{
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+    if(seconds < 10)
+    {
+        seconds = "0" + seconds;
+    }
+    return minutes + ":" + seconds;
+}
+
+// Starts the countdown and updates it every second
+function startTimer(sessionID)
+{
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(function ()
+    {
+        showTimeLeft(sessionID);
+    }, 1000);
+
+    showTimeLeft(sessionID);
+}
+
+// Shows time left, ends game at zero
+function showTimeLeft(sessionID)
+{
+    let endTime = Number(getCookie("endTime"));
+    let secondsLeft = Math.floor((endTime - Date.now()) / 1000);
+
+    if(secondsLeft > 0)
+    {
+        document.getElementById("timer").textContent = "Time left: " + formatTime(secondsLeft);
+        return;
+    }
+
+    stopTimer();
+    stopLocationUpdates();
+    clearSessionId();
+
+    document.getElementById("timer").textContent = "Time is up!";
+    document.getElementById("questionText").textContent = "";
+    document.getElementById("answerArea").innerHTML = "";
+    document.getElementById("submitButton").style.display = "none";
+    document.getElementById("nameForm").style.display = "block";
+    document.getElementById("changeName").style.display = "inline-block";
+
+    getLeaderboard(sessionID);
+}
+
+// Stops the countdown
+function stopTimer()
+{
+    clearInterval(timerInterval);
+}
 
 // Starts updating the player's location every 30 seconds
 function startLocationUpdates(sessionID)
@@ -32,19 +96,21 @@ function startLocationUpdates(sessionID)
     }, 30000);
 }
 
+// Stops the location updates
 function stopLocationUpdates()
 {
     clearInterval(locationInterval);
     locationInterval = null;
 }
 
+// Gets the saved name, or a default one
 function getPlayerName() {
     let name = (typeof getCookie === "function") ? getCookie("playerName") : "";
     return name || "Netrunners";
 }
 
 
-// Shows a short message to the player on the page
+// Shows a short message on the page
 function showMessage(text) {
     let message = document.getElementById("message");
     if (message) {
@@ -61,7 +127,7 @@ function getChallenges() {
         return;
     }
 
-    // Here we request the list of treasure hunts from the API
+    // Request the list of treasure hunts
     fetch(`${API_BASE}/list`)
         .then(response => response.json())
         .then(data => {
@@ -70,7 +136,7 @@ function getChallenges() {
             let treasureHuntsArray = data.treasureHunts;
             challengesList.innerHTML = "";
 
-            // Loop through all treasure hunts and create a list item for each one
+            // Make a list item for each hunt
 
             for (let i = 0; i < treasureHuntsArray.length; i++) {
                 let currentHunt = treasureHuntsArray[i];
@@ -83,7 +149,7 @@ function getChallenges() {
                 button.type = "button";
                 button.className = "button";
 
-                // Hunts that have not started yet are shown but cannot be played
+                // Future hunts are shown but cannot be played
 
                 if (currentHunt.startsOn > Date.now()) {
                     button.textContent = "Starting soon";
@@ -91,11 +157,11 @@ function getChallenges() {
                 } else {
                     button.textContent = "Play now";
                     button.addEventListener("click", function () {
-                        startChallenge(currentHunt.uuid);
+                        startChallenge(currentHunt.uuid, currentHunt.maxDuration);
                     });
                 }
 
-                // Add the hunt name and button to the displayed list
+                // Add name and button to the list
                 listItem.appendChild(huntName);
                 listItem.appendChild(button);
                 challengesList.appendChild(listItem);
@@ -104,17 +170,18 @@ function getChallenges() {
         .catch(error => console.log("Error getting challenges: " + error));
 }
 
+// Load the hunt list when page opens
 getChallenges();
 
-// Starts the selwcted treasure hunt
+// Starts the selected treasure hunt
 
-function startChallenge(currentHuntUuid) {
+function startChallenge(currentHuntUuid, maxDuration) {
     if (!currentHuntUuid) {
         console.log("No treasure hunt selected");
         return;
     }
 
-    // Sends the player/application name and selected hunt ID to the API
+    // Send player, app and hunt ID to API
 
     fetch(`${API_BASE}/start?player=${getPlayerName()}&app=${APP_NAME}&treasure-hunt-id=${currentHuntUuid}`)
         .then(response => response.json())
@@ -126,20 +193,25 @@ function startChallenge(currentHuntUuid) {
                 console.log("Session ID: " + sessionID);
                 startTime = Date.now();
 
+                // Save times in cookies to survive refresh
+                setCookie("startTime", startTime, 1);
+                setCookie("endTime", startTime + maxDuration, 1);
+
                 if (typeof saveSessionId === "function") {
                     saveSessionId(sessionID);
                 }
 
-                // Hide the hunt selection and name form, and display the game
+                // Hide hunt list and name form, show game
 
                 document.getElementById("huntsSection").style.display = "none";
                 document.getElementById("gameSection").style.display = "block";
                 document.getElementById("nameForm").style.display = "none";
                 document.getElementById("changeName").style.display = "none";
 
-                // Start location tracking and retrieve the first question
+                // Start location, countdown and first question
 
                 startLocationUpdates(sessionID);
+                startTimer(sessionID);
                 getQuestion(sessionID);
             } else {
                 alert("Could not start: " + data.errorMessages);
@@ -149,18 +221,22 @@ function startChallenge(currentHuntUuid) {
 }
 
 
-// If the cookie has a session and the player is still in a hunt it has to go back to it.
+// Return to the hunt if session cookie exists
 if (getSessionId() !== "") {
     document.getElementById("huntsSection").style.display = "none";
     document.getElementById("gameSection").style.display = "block";
     document.getElementById("nameForm").style.display = "none";
     document.getElementById("changeName").style.display = "none";
 
+    // Get saved start time and continue countdown
+    startTime = Number(getCookie("startTime"));
+
     startLocationUpdates(getSessionId());
     getQuestion(getSessionId());
+    startTimer(getSessionId());
 }
 
-// Fetches the current question, builds the answer inputs and the skip button.
+// Gets the question and builds answer inputs
 
 function getQuestion(sessionID) {
     fetch(`${API_BASE}/question?session=${sessionID}`)
@@ -174,37 +250,32 @@ function getQuestion(sessionID) {
                 return;
             }
 
-            // Update the player's displayed score.
+            // Update the displayed score
             getScore(sessionID);
 
             if (data.completed) {
                 clearSessionId();
                 stopLocationUpdates();
+                stopTimer();
 
-                // Restore the name form and remive the question and answer inputs
+                // Show name form again after finishing
 
                 document.getElementById("nameForm").style.display = "block";
                 document.getElementById("changeName").style.display = "inline-block";
                 let endTime = Date.now();
                 let elapsedSeconds = Math.floor((endTime - startTime) / 1000);
-                let minutes = Math.floor(elapsedSeconds / 60);
-                let seconds = elapsedSeconds % 60;
-                if(seconds < 10)
-                {
-                    seconds = "0" + seconds;
-                }
-                formattedTime = minutes + ":" + seconds;
+                formattedTime = formatTime(elapsedSeconds);
                 showMessage("Treasure Hunt completed! Time: " + formattedTime);
                 document.getElementById("questionText").textContent = "";
                 document.getElementById("answerArea").innerHTML = "";
                 document.getElementById("submitButton").style.display = "none";
 
-                // Display the leaderboard after completing the hunt.
+                // Show the leaderboard after finishing
                 getLeaderboard(sessionID);
                 return;
             }
 
-            // Here we enable answer submission
+            // Show the question and submit button
 
             document.getElementById("questionText").innerHTML = data.questionText;
             document.getElementById("submitButton").style.display = "inline-block";
@@ -219,7 +290,7 @@ function getQuestion(sessionID) {
                 return;
             }
 
-            // Generate the appropriate answer input based on the question type
+            // Show inputs that match the question type
 
             if (questionType === "BOOLEAN") {
                 answerArea.innerHTML =
@@ -257,15 +328,16 @@ function getQuestion(sessionID) {
         .catch(error => console.log("Error getting question: " + error));
 }
 
+// Another way to load the question
 function challengeQuestions(sessionID) {
     getQuestion(sessionID);
 }
 
-// Allows the player to skip the current question
+// Lets the player skip the question
 
 function questionSkip(sessionID) {
 
-    // Ask the player to confirm before skipping
+    // Ask the player to confirm first
 
     let confirmSkip = confirm("Are you sure you want to skip this question?");
     if(!confirmSkip)
@@ -273,14 +345,14 @@ function questionSkip(sessionID) {
         return;
     }
 
-    // Send a skip request to the API
+    // Send the skip request
 
     fetch(`${API_BASE}/skip?session=${sessionID}`)
         .then(response => response.json())
         .then(data => {
             console.log(data);
 
-            // Retrieves the next question if the skip was successfull.
+            // Get next question if skip worked
             if (data.status === "OK") {
                 showMessage("Skipped. " + data.message);
                 getQuestion(sessionID);
@@ -292,7 +364,7 @@ function questionSkip(sessionID) {
 }
 
 
-// Retrieves and submits the players answer
+// Reads and submits the player's answer
 
 function submitAnswer(sessionID) {
     let answer = "";
@@ -310,13 +382,14 @@ function submitAnswer(sessionID) {
         answer = input ? input.value.trim() : "";
     }
 
-    // Prevents the player from submitting an empty answer!
+    // Do not allow an empty answer
 
     if (answer === "") {
         showMessage("Please enter an answer");
         return;
     }
 
+    // Send the answer to the API
     fetch(`${API_BASE}/answer?session=${sessionID}&answer=${answer}`)
         .then(response => response.json())
         .then(data => {
@@ -329,7 +402,7 @@ function submitAnswer(sessionID) {
 
             showMessage(data.message);
 
-            // Moves to the next question if correct.
+            // Go to next question if correct
 
             if (data.correct) {
                 getQuestion(sessionID);
@@ -341,7 +414,7 @@ function submitAnswer(sessionID) {
 }
 
 
-// Retrieves the players current geographical location and sends it to the API
+// Gets the player's location and sends it
 
 function updateLocation(sessionID)
 {
@@ -352,17 +425,17 @@ function updateLocation(sessionID)
         return;
     }
 
-    // Here we request the players current position.
+    // Ask for the current position
 
     navigator.geolocation.getCurrentPosition(
         function (position)
         {
-            // Extract the latitude and longitude from the players position!
+            // Get latitude and longitude
 
             let latitude = position.coords.latitude;
             let longitude = position.coords.longitude;
 
-            // Send the players coordinates and session ID to the API
+            // Send location and session ID to API
 
             fetch(`${API_BASE}/location?session=${sessionID}&latitude=${latitude}&longitude=${longitude}`)
                 .then(response => response.json())
@@ -381,19 +454,20 @@ function updateLocation(sessionID)
         function (error)
         {
 
-            // Catch errors when retrieving the player's location
+            // Show error if location fails
             console.log("Could not get location: " + error.message);
         }
     );
 }
 
+// Gets and shows the current score
 function getScore(sessionID) {
     fetch(`${API_BASE}/score?session=${sessionID}`)
         .then(response => response.json())
         .then(data => {
             console.log(data);
 
-            // Update the score displayed on the page if the request was successful
+            // Show score if request worked
 
             if (data.status === "OK") {
                 let score = document.getElementById("score");
@@ -405,6 +479,7 @@ function getScore(sessionID) {
         .catch(error => console.log("Error getting score: " + error));
 }
 
+// Gets and shows the top 10 players
 function getLeaderboard(sessionID) {
     fetch(`${API_BASE}/leaderboard?session=${sessionID}&sorted&limit=10`)
         .then(response => response.json())
@@ -414,11 +489,11 @@ function getLeaderboard(sessionID) {
 
             if (data.status === "OK" && leaderboardList) {
 
-                // Clear the existing leaderboard before displaying updated results
+                // Clear the old leaderboard
 
                 leaderboardList.innerHTML = "";
 
-                // Loop through each player in the leaderboard
+                // Loop through each player
 
                 for (let i = 0; i < data.leaderboard.length; i++) {
 
@@ -426,7 +501,7 @@ function getLeaderboard(sessionID) {
                     let score = data.leaderboard[i].score;
 
                     let time = "Not finished";
-                    if(name === getPlayerName())
+                    if(data.leaderboard[i].player === getPlayerName() && formattedTime !== "")
                     {
                         time = formattedTime;
                     }
@@ -448,7 +523,7 @@ function getLeaderboard(sessionID) {
                         `;
                 }
 
-                // Maks the leaderboard section visible to the player
+                // Show the leaderboard
 
                 document.getElementById("leaderboardSection").style.display = "block";
             }
