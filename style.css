@@ -1,3 +1,5 @@
+/* These are the global color variables used throughout the website */
+
 :root {
     --background: #0b1725;
     --surface: #142438;
@@ -9,9 +11,13 @@
     --border: #2a4056;
 }
 
+/* Padding */
+
 * {
     box-sizing: border-box;
 }
+
+/* Page styling */
 
 body {
     margin: 0;
@@ -21,6 +27,8 @@ body {
     background-color: var(--background);
     min-height: 100vh;
 }
+
+/* Header background/spacing */
 
 header {
     background: linear-gradient(135deg, #142438, #0b1725);
@@ -39,7 +47,6 @@ header {
     box-shadow: 0 0 30px rgba(244, 189, 81, 0.15);
 }
 
-/* Inner pages: logo in one corner, title text in the other */
 .page-header {
     display: flex;
     flex-direction: row-reverse; /* logo (first in HTML) goes to the right */
@@ -83,6 +90,8 @@ header p {
     color: var(--text-secondary);
 }
 
+/* Button styling with smooth transitions */
+
 .button {
     display: inline-block;
     background-color: var(--accent);
@@ -102,6 +111,8 @@ button.button {
     font-size: 1rem;
     font-family: inherit;
 }
+
+/* When hovering over or pressing buttons */
 
 .button:hover {
     background-color: var(--accent-hover);
@@ -141,6 +152,8 @@ input[type="text"]:focus {
     max-width: 350px;
 }
 
+/* Navigation bar with flexible layout for different screen sizes */
+
 nav {
     display: flex;
     justify-content: center;
@@ -167,10 +180,14 @@ nav a:hover {
     color: var(--text-primary);
 }
 
+/* Highlight the currently selected navigation link */
+
 nav a.active {
     background-color: var(--surface-light);
     color: var(--accent);
 }
+
+/* Main content layout and section containers */
 
 main {
     max-width: 1000px;
@@ -197,6 +214,9 @@ section h2 {
 section p {
     color: var(--text-secondary);
 }
+
+/* Displays team members in a three-column grid */
+
 .team {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -228,6 +248,8 @@ section p {
     margin: 0;
     color: var(--text-secondary);
 }
+
+/* Circle avatars for team members */
 
 .member-avatar {
     width: 60px;
@@ -284,6 +306,8 @@ section p {
     font-size: 0.9rem;
 }
 
+/* Distinguish unavailable challenge buttons */
+
 #challengesList .button:disabled {
     background-color: var(--surface);
     color: var(--text-secondary);
@@ -291,6 +315,8 @@ section p {
     transform: none;
     box-shadow: none;
 }
+
+/* I added a location icon before each challenge */
 
 #challengesList li::before {
     content: "📍";
@@ -304,6 +330,8 @@ section p {
     font-size: 1.4rem;
     flex-shrink: 0;
 }
+
+/* And a trophy icon */
 
 #score {
     display: inline-flex;
@@ -322,6 +350,8 @@ section p {
 #score::before {
     content: "🏆";
 }
+
+/* Question container */
 
 #questionText {
     background-color: var(--surface-light);
@@ -349,6 +379,8 @@ section p {
     letter-spacing: 2px;
     margin-bottom: 12px;
 }
+
+/* Hide the question container when no question is displayed */
 
 #questionText:empty {
     display: none;
@@ -388,6 +420,8 @@ section p {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(244, 189, 81, 0.12);
 }
+
+/* Multiple choice answer options */
 
 .option {
     display: flex;
@@ -451,6 +485,8 @@ section p {
     font-weight: 600;
 }
 
+/* Feedback message displayed to the player */
+
 #message {
     background-color: var(--surface-light);
     color: var(--text-primary);
@@ -495,6 +531,8 @@ section p {
     transition: transform 0.2s ease;
 }
 
+/* Here we display each players name points and time separately */
+
 .leader-name {
     display: block;
 }
@@ -515,6 +553,8 @@ section p {
     transform: translateX(4px);
 }
 
+/* Automatically display the ranking number of each player */
+
 #leaderboardList li::before {
     content: counter(ranking);
     display: flex;
@@ -529,6 +569,8 @@ section p {
     font-weight: bold;
     flex-shrink: 0;
 }
+
+/* I added gold silver and bronze styling for the top three players */
 
 #leaderboardList li:nth-child(1) {
     border-color: #f4bd51;
@@ -571,6 +613,8 @@ section p {
     transform: scale(1.15);
 }
 
+/* Footer layout and link styling */
+
 footer {
     background-color: var(--surface);
     border-top: 1px solid var(--border);
@@ -589,6 +633,8 @@ footer a:hover {
     text-decoration: underline;
 }
 
+/* QR code scanner button */
+
 #scanQRCode {
     display: block;
     margin-bottom: 16px;
@@ -603,6 +649,7 @@ footer a:hover {
 #content {
     overflow-wrap: anywhere;
 }
+
 #about p {
     margin-bottom: 0;
 }
@@ -620,6 +667,8 @@ footer a:hover {
 #features li::marker {
     color: var(--accent);
 }
+
+/* Adjusted the main layout and team grid for mobile devices */
 
 @media (max-width: 600px) {
 
@@ -658,6 +707,8 @@ footer a:hover {
         padding: 10px 12px;
     }
 }
+
+/* Player profile header and avatar */
 
 .player-header {
     display: flex;
@@ -703,6 +754,7 @@ footer a:hover {
     color: var(--accent);
 }
 
+/* Make the player form and challenge cards fit smaller screens */
 @media (max-width: 600px) {
 
     #playerName {
@@ -732,6 +784,8 @@ footer a:hover {
     }
 }
 
+/* Adjust questin elements and buttons for mobile */
+
 @media (max-width: 600px) {
 
     #questionText {
@@ -760,6 +814,8 @@ footer a:hover {
     }
 }
 
+/* Leaderboard heading with the trophy icon */
+
 #leaderboardSection h2 {
     display: flex;
     align-items: center;
@@ -773,6 +829,7 @@ footer a:hover {
     font-size: 1.8rem;
 }
 
+/* Reduce leaderboard spacing and sizes on mobile devices */
 
 @media (max-width: 600px) {
 
