@@ -9,6 +9,8 @@ let locationInterval = null;
 
 let startTime = null;
 
+let formattedTime = "";
+
 // Starts updating the player's location every 30 seconds
 function startLocationUpdates(sessionID)
 {
@@ -191,7 +193,7 @@ function getQuestion(sessionID) {
                 {
                     seconds = "0" + seconds;
                 }
-                let formattedTime = minutes + ":" + seconds;
+                formattedTime = minutes + ":" + seconds;
                 showMessage("Treasure Hunt completed! Time: " + formattedTime);
                 document.getElementById("questionText").textContent = "";
                 document.getElementById("answerArea").innerHTML = "";
@@ -424,7 +426,12 @@ function getLeaderboard(sessionID) {
                     let score = data.leaderboard[i].score;
 
                     let time = "Not finished";
-                    if (data.leaderboard[i].completionTime > 0) {
+                    if(name === getPlayerName())
+                    {
+                        time = formattedTime;
+                    }
+                    else if(data.leaderboard[i].completionTime > 0)
+                    {
                         let finished = new Date(data.leaderboard[i].completionTime);
                         time = "Finished: " + finished.toLocaleString();
                     }
