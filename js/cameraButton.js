@@ -9,6 +9,8 @@ function initScanner(){
     }
 }
 
+// Configures the QR code scanner settings
+
 const opts = {
     continuous: true,
     video: document.getElementById('preview'),
@@ -20,6 +22,8 @@ const opts = {
 }
 
 scanner = new Instascan.Scanner(opts);
+
+// Displays the content of a successfully scanned QR code
 
 scanner.addListener('scan', function (content) {
     console.log(content);
@@ -41,6 +45,8 @@ function updateScannerUI(){
     }
 }
 
+// Start or stop the QR code scanner when the button is pressed
+
 async function scanButton(){
     initScanner();
     const contentBox=document.getElementById("content");
@@ -53,25 +59,34 @@ async function scanButton(){
     }
 
     try{
-    if(availableCameras.length === 0){
-        availableCameras = await Instascan.Camera.getCameras();
-    }
-    if(availableCameras.length > 0){
-        cameraIndex=0;
-        alert(cameraIndex);
-        scanner.start(availableCameras[0]);
-        isScanning = true;
-        updateScannerUI();
-    }
-    else{
-        console.error("No cameras found.");
-        alert("No cameras found.");
-    }
+        // Retrieve the available cameras if they have not already been loaded.
+        if(availableCameras.length === 0){
+            availableCameras = await Instascan.Camera.getCameras();
+        }
+
+        // Start scanning using the first available camera
+
+        if(availableCameras.length > 0){
+            cameraIndex=0;
+            alert(cameraIndex);
+            scanner.start(availableCameras[0]);
+            isScanning = true;
+            updateScannerUI();
+        }
+
+        // Catch missing camera errors
+
+        else{
+            console.error("No cameras found.");
+            alert("No cameras found.");
+        }
     }catch (e) {
         console.error("No cameras found.");
         alert("No cameras found.");
     }
 }
+
+// Here we cycle through the available cameras and returns to the first when necesary
 
 function switchCamera(){
     if(cameraIndex < availableCameras.length-1){
