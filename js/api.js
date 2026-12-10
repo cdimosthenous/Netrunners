@@ -5,7 +5,9 @@ let questionType = "";
 
 let locationInterval = null;
 
-// Starts updating the player's location every 10 seconds
+let startTime = null;
+
+// Starts updating the player's location every 30 seconds
 function startLocationUpdates(sessionID)
 {
 
@@ -110,6 +112,7 @@ function startChallenge(currentHuntUuid) {
             if (data.status === "OK") {
                 const sessionID = data.session;
                 console.log("Session ID: " + sessionID);
+                startTime = Date.now();
 
                 if (typeof saveSessionId === "function") {
                     saveSessionId(sessionID);
@@ -161,7 +164,16 @@ function getQuestion(sessionID) {
                 stopLocationUpdates();
                 document.getElementById("nameForm").style.display = "block";
                 document.getElementById("changeName").style.display = "inline-block";
-                showMessage("Treasure Hunt completed!");
+                let endTime = Date.now();
+                let elapsedSeconds = Math.floor((endTime - startTime) / 1000);
+                let minutes = Math.floor(elapsedSeconds / 60);
+                let seconds = elapsedSeconds % 60;
+                if(seconds < 10)
+                {
+                    seconds = "0" + seconds;
+                }
+                let formattedTime = minutes + ":" + seconds;
+                showMessage("Treasure Hunt completed! Time: " + formattedTime);
                 document.getElementById("questionText").textContent = "";
                 document.getElementById("answerArea").innerHTML = "";
                 document.getElementById("submitButton").style.display = "none";
