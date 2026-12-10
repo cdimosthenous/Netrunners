@@ -1,4 +1,5 @@
 // Sets a cookie that expires after expireDays days.
+
 function setCookie(cookieName, cookieValue, expireDays) {
     let date = new Date();
     date.setTime(date.getTime() + (expireDays * 24 * 60 * 60 * 1000));
@@ -7,6 +8,7 @@ function setCookie(cookieName, cookieValue, expireDays) {
 }
 
 // Returns the value of the cookie with the given name, or "" if it does not exist.
+
 function getCookie(cookieName) {
     let name = cookieName + "=";
     let parts = document.cookie.split(";");
@@ -20,12 +22,14 @@ function getCookie(cookieName) {
 }
 
 // Deletes a cookie by setting its expiry date in the past.
+
 function deleteCookie(cookieName) {
     document.cookie = cookieName + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
 }
 
 // The treasure hunt session ID is stored in a cookie so a player can
 // resume their game after closing or crashing the browser.
+
 function saveSessionId(sessionId) {
     setCookie("sessionId", sessionId, 1);
 }
